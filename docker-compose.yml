@@ -1,0 +1,20 @@
+services:
+  kali-rolling:
+    build:
+      context: .
+      dockerfile: Dockerfile.rolling
+    container_name: kali-rolling-opencode
+    volumes:
+      - ./shared:/workspace/shared
+    stdin_open: true
+    tty: true
+
+  kali-bleeding-edge:
+    build:
+      context: .
+      dockerfile: Dockerfile.bleeding-edge
+    container_name: kali-bleeding-edge-opencode
+    volumes:
+      - ./shared:/workspace/shared
+    stdin_open: true
+    tty: true
