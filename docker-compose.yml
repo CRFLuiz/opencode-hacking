@@ -4,6 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile.rolling
     container_name: kali-rolling-opencode
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
     volumes:
       - ./shared:/workspace/shared
     stdin_open: true
@@ -14,6 +17,9 @@ services:
       context: .
       dockerfile: Dockerfile.bleeding-edge
     container_name: kali-bleeding-edge-opencode
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
     volumes:
       - ./shared:/workspace/shared
     stdin_open: true
